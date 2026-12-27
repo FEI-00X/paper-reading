@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {diagram} from './draw.mjs';
-const repo='chen000fei/paper-reading',base='https://chen000fei.github.io/paper-reading/';
+const repo='FEI-00X/paper-reading',base='https://fei-00x.github.io/paper-reading/';
 const root='_site', text=p=>fs.readFileSync(p,'utf8');
 const write=(p,v)=>fs.writeFileSync(root+'/'+p,v);
 const enc=p=>p.split('/').map(s=>encodeURIComponent(s).replaceAll('(','%28').replaceAll(')','%29')).join('/');
