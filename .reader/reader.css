@@ -80,6 +80,9 @@ h1{font:600 clamp(38px,4vw,55px)/1.2 "Songti SC","STSong",serif;letter-spacing:2
 #content .diagram{display:block;margin:20px auto;width:100%;cursor:zoom-in}
 .theme-dark .diagram{filter:invert(.93) hue-rotate(180deg)}
 #content .picture{display:block;margin:20px auto 8px;height:auto;cursor:zoom-in}
+/* The caption starts at the left edge of its picture and is never wider. */
+#content p:has(>.picture){width:fit-content;max-width:100%;margin-inline:auto}
+#content .picture~em{display:block;width:0;min-width:100%}
 .theme-dark .picture{filter:invert(.93) hue-rotate(180deg)}
 #content blockquote{margin:1rem 0;border-left:3px solid var(--accent);padding:8px 14px;background:var(--pale);font-size:.94em}
 #content blockquote p{margin:4px 0}#content blockquote blockquote{border:none;background:none;margin:0;padding:0;color:var(--fg)}

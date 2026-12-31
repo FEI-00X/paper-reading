@@ -1,0 +1,37 @@
+/* Pictures (png, jpg, webp, gif) in notes: centered. The caption, i.e. the line in
+   italics directly below, starts at the left edge of the picture and is never wider.
+   Works for the widths in steps of 50, e.g. ![[picture.png|500]]. */
+
+/* Reading view: the picture and its caption are one paragraph. */
+.markdown-rendered p:has(> .image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i])) {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.markdown-rendered p:has(> .image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i])) > br { display: none; }
+.markdown-rendered p > .image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) { display: block; text-align: center; }
+.markdown-rendered p > .image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) ~ em { display: block; width: 0; min-width: 100%; }
+
+/* Live preview: the picture and its caption are two separate lines.
+   30px is the indent of the text below a level 1 heading (Heading Level Indent plugin). */
+.markdown-source-view.mod-cm6 .image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) { display: block; text-align: center; }
+.markdown-source-view.mod-cm6 .cm-line:has(.cm-em) { --caption-side: max(0px, calc((100% - 30px - var(--picture, 100%)) / 2)); }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img:is([width="250"],[width="300"],[width="350"],[width="400"],[width="450"],[width="500"],[width="550"],[width="600"],[width="650"],[width="700"],[width="750"],[width="800"],[width="850"],[width="900"],[width="1000"])), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img:is([width="250"],[width="300"],[width="350"],[width="400"],[width="450"],[width="500"],[width="550"],[width="600"],[width="650"],[width="700"],[width="750"],[width="800"],[width="850"],[width="900"],[width="1000"]))) + .cm-line:has(.cm-em) {
+  box-sizing: border-box;
+  padding-inline: var(--caption-side) !important;
+}
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="250"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="250"])) + .cm-line { --picture: 250px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="300"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="300"])) + .cm-line { --picture: 300px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="350"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="350"])) + .cm-line { --picture: 350px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="400"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="400"])) + .cm-line { --picture: 400px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="450"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="450"])) + .cm-line { --picture: 450px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="500"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="500"])) + .cm-line { --picture: 500px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="550"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="550"])) + .cm-line { --picture: 550px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="600"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="600"])) + .cm-line { --picture: 600px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="650"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="650"])) + .cm-line { --picture: 650px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="700"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="700"])) + .cm-line { --picture: 700px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="750"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="750"])) + .cm-line { --picture: 750px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="800"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="800"])) + .cm-line { --picture: 800px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="850"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="850"])) + .cm-line { --picture: 850px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="900"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="900"])) + .cm-line { --picture: 900px; }
+.markdown-source-view.mod-cm6 :is(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]):has(img[width="1000"]), .cm-line:has(.image-embed:is([src*=".png" i],[src*=".jpg" i],[src*=".jpeg" i],[src*=".webp" i],[src*=".gif" i]) img[width="1000"])) + .cm-line { --picture: 1000px; }
