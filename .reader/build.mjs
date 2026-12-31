@@ -114,15 +114,26 @@ if(npm){
  for(const file of ['build/pdf.min.mjs','build/pdf.worker.min.mjs','cmaps','standard_fonts','wasm'])copy('pdfjs-dist/'+file,path.basename(file));
  for(const name of ['pdfjs-dist','markdown-it','katex'])for(const f of fs.readdirSync(path.join(npm,name)).filter(f=>/^licen[cs]e/i.test(f)))copy(name+'/'+f,'licenses/'+name+'-'+f+'.txt');
 }
+// Reproduction code: a link as soon as a paper's own folder holds program files, otherwise a dash.
+const program=/\.(py|ipynb|jl|m|nb|wl|r|c|cc|cpp|f90|rs|go|qasm)$/i;
+function code(p){
+ const dir=path.dirname(p.pdf||p.note);
+ if(papers.filter(o=>path.dirname(o.pdf||o.note)===dir).length>1)return '—';
+ const found=fs.readdirSync(dir,{recursive:true}).map(f=>f.split(path.sep)).filter(f=>program.test(f.at(-1))&&!f.some(s=>s.startsWith('.')||['node_modules','__pycache__'].includes(s)));
+ if(!found.length)return '—';
+ // One file or one folder: link straight to it. Several: link to the paper's folder.
+ const tops=[...new Set(found.map(f=>f[0]))];
+ return '[Code]('+enc(tops.length===1?dir+'/'+tops[0]:dir)+')';
+}
 const start='<!-- reader:start -->',end='<!-- reader:end -->';
 const table=[start,''];
 const groupNames=new Map([['Quantum machine learning','Quantum Machine Learning'],['Quantum measurement','Quantum Measurement'],['Papers','Papers']]);
 for(const group of new Set(papers.map(p=>p.group))){
- table.push('## '+md(groupNames.get(group)??group),'','Paper | Read online | Source files','--- | --- | ---');
+ table.push('## '+md(groupNames.get(group)??group),'','Paper | Read online | Source files | Reproduction code','--- | --- | --- | ---');
  for(const p of papers.filter(p=>p.group===group)){
   const paper=(p.arxiv?'['+p.arxiv+'](https://arxiv.org/abs/'+p.arxiv+') · ':'')+md(p.title);
   const label=p.note&&p.pdf?'Side by side':p.note?'Read notes':'Read PDF';
-  table.push(paper+' | ['+label+' ↗]('+base+'?paper='+p.id+') | '+[p.pdf&&'[PDF]('+enc(p.pdf)+')',p.note&&'[Markdown]('+enc(p.note)+')'].filter(Boolean).join(' · '));
+  table.push(paper+' | ['+label+' ↗]('+base+'?paper='+p.id+') | '+[p.pdf&&'[PDF]('+enc(p.pdf)+')',p.note&&'[Markdown]('+enc(p.note)+')'].filter(Boolean).join(' · ')+' | '+code(p));
  }
  table.push('');
 }
