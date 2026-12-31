@@ -13,10 +13,10 @@ function files(folder=''){
    if(f.name.startsWith('.')||['.reader','node_modules','_site','dist','vendor','build','README.md','LICENSE.md','AGENTS.md'].includes(f.name))return [];
    const p=path.join(folder,f.name);
    if(f.isDirectory())return files(p);
-   return f.isFile()&&/\.(pdf|md|excalidraw)$/i.test(f.name)?[p]:[];
+   return f.isFile()&&/\.(pdf|md|excalidraw|png|jpe?g|webp|gif)$/i.test(f.name)?[p]:[];
  }).sort();
 }
-const list=files(), drawings=list.filter(p=>/\.excalidraw(\.md)?$/i.test(p)), notes=list.filter(p=>/\.md$/i.test(p)&&!drawings.includes(p));
+const list=files(), drawings=list.filter(p=>/\.excalidraw(\.md)?$/i.test(p)), notes=list.filter(p=>/\.md$/i.test(p)&&!drawings.includes(p)), pictures=list.filter(p=>/\.(png|jpe?g|webp|gif)$/i.test(p));
 const papers=[], ids=new Set(),used=new Set();
 // Export only the named swatches used by PDF++ text links.
 const colors={};
@@ -62,7 +62,7 @@ for(const p of papers){
  p.source='https://github.com/'+repo+'/blob/main/'+enc(p.note||p.pdf);
  if(p.pdf)fs.copyFileSync(p.pdf,root+'/'+p.id+'.pdf');
  if(!p.note)continue;
- const dir=path.dirname(p.note), diagrams={};
+ const dir=path.dirname(p.note), diagrams={}, images={};
  const raw=text(p.note);
  for(const [,name] of raw.matchAll(/!\[\[([^|\]]+?\.excalidraw(?:\.md)?)(?:\|[^\]]*)?\]\]/gi)){
    const match=drawings.filter(d=>d===name||d===name+'.md'||d.endsWith('/'+name)||d.endsWith('/'+name+'.md'));
@@ -76,10 +76,19 @@ for(const p of papers){
    }
    catch(e){console.warn(file,e.message);}
  }
+ // Copy only the pictures that a note embeds.
+ for(const [,name] of raw.matchAll(/!\[\[([^|\]]+?\.(?:png|jpe?g|webp|gif))(?:\|[^\]]*)?\]\]/gi)){
+  const match=pictures.filter(f=>f===name||f.endsWith('/'+name));
+  const file=match.find(f=>f.startsWith(dir+'/'))||match[0];
+  if(!file){console.warn('Missing picture',name);continue;}
+  const bytes=fs.readFileSync(file);
+  images[name]='picture-'+hash(bytes)+path.extname(file).toLowerCase();
+  write(images[name],bytes);
+ }
  p.diagrams=Object.keys(diagrams).length;
  const extra=extraSelections[p.id];
  const selections=extra&&p.pdf&&extra.pdf===createHash('sha256').update(fs.readFileSync(p.pdf)).digest('hex')?extra.selections:[];
- const data=JSON.stringify({raw,diagrams,colors,selections});
+ const data=JSON.stringify({raw,diagrams,images,colors,selections});
  p.data=p.id+'-'+hash(data)+'.json';
  write(p.data,data);
 }

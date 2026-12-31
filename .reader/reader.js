@@ -321,6 +321,10 @@ function notes(p,data,all){
   if(fence){if(line.trim().startsWith(fence))fence='';return line;}
   if(code.test(line)){fence=line.match(code)[1];return line;}
   return line.replace(/!\[\[([^|\]]+?\.excalidraw(?:\.md)?)(?:\|[^\]]*)?\]\]/gi,(_,name)=>data.diagrams[name]?'!['+name.replace(/\.excalidraw(\.md)?$/,'')+']('+data.diagrams[name]+')':name)
+   .replace(/!\[\[([^|\]]+?\.(?:png|jpe?g|webp|gif))(?:\|([^\]]*))?\]\]/gi,(_,name,size)=>{
+    const label=name.split('/').pop().replace(/\.\w+$/,''),width=size?.match(/^\d+/)?.[0];
+    return data.images?.[name]?'!['+label+']('+data.images[name]+(width?' "'+width+'"':'')+')':label;
+   })
    .replace(/(?<!\\)\[\[([^|\]]+)(?:\|([^\]]*))?\]\]/g,(_,target,alias)=>{
     const label=(alias||target.split('/').pop()).replace(/[\[\]]/g,'');
     if(target.startsWith('#^'))return '['+label+'](#'+target.slice(2)+')';
@@ -368,9 +372,11 @@ function notes(p,data,all){
  }
  $('toc').onchange=e=>{if(e.target.value)reveal($(e.target.value));e.target.value=''};
  for(const img of content.querySelectorAll('img')){
-  if(!img.getAttribute('src')?.startsWith('figure-'))continue;
-  img.className='diagram';img.tabIndex=0;img.title='Click to enlarge';img.setAttribute('role','button');
-  img.onclick=()=>{const big=$('figure').querySelector('img');big.className='diagram';big.src=img.src;big.alt=img.alt;big.onclick=()=>big.classList.toggle('large');$('figure').showModal()};
+  const kind=img.getAttribute('src')?.match(/^(figure|picture)-/)?.[1];if(!kind)continue;
+  // The number after | in an Obsidian embed is the width in pixels.
+  if(kind==='picture'&&img.title)img.style.width=img.title+'px';
+  img.className=kind==='figure'?'diagram':'picture';img.tabIndex=0;img.title='Click to enlarge';img.setAttribute('role','button');
+  img.onclick=()=>{const big=$('figure').querySelector('img');big.className=img.className;big.src=img.src;big.alt=img.alt;big.onclick=()=>big.classList.toggle('large');$('figure').showModal()};
   img.onkeydown=e=>{if(e.key==='Enter')img.click()};
  }
  for(const a of content.querySelectorAll('a[href^="#pdf-"]')){

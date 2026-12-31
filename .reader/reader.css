@@ -76,9 +76,11 @@ h1{font:600 clamp(38px,4vw,55px)/1.2 "Songti SC","STSong",serif;letter-spacing:2
 #content h1,#content h2,#content h3{line-height:1.35;margin:1.35em 0 .7em;letter-spacing:0}
 #content h1{font:bold 30px Georgia,serif}#content h2{font-size:23px;border-bottom:1px solid var(--rule);padding-bottom:8px}#content h3{font-size:19px}
 #content h1:first-child{margin-top:5px}#content img{max-width:100%}#content pre{overflow:auto;background:var(--tray);padding:12px}
-#content table{border-collapse:collapse;display:block;overflow:auto}#content td,#content th{padding:6px;border:1px solid var(--rule)}
+#content table{border-collapse:collapse;display:block;overflow:auto}#content td,#content th{padding:6px;border:1px solid var(--rule);overflow-wrap:normal}
 #content .diagram{display:block;margin:20px auto;width:100%;cursor:zoom-in}
 .theme-dark .diagram{filter:invert(.93) hue-rotate(180deg)}
+#content .picture{display:block;margin:20px auto 8px;height:auto;cursor:zoom-in}
+.theme-dark .picture{filter:invert(.93) hue-rotate(180deg)}
 #content blockquote{margin:1rem 0;border-left:3px solid var(--accent);padding:8px 14px;background:var(--pale);font-size:.94em}
 #content blockquote p{margin:4px 0}#content blockquote blockquote{border:none;background:none;margin:0;padding:0;color:var(--fg)}
 #content blockquote[data-color=yellow]{border-color:#d29e13}#content blockquote[data-color=red],#content blockquote[data-color=important]{border-color:#cd604a}
